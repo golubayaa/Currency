@@ -1,0 +1,23 @@
+services:
+  nats:
+    image: nats:latest
+    container_name: nats
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: currency-app
+    ports:
+      - "8000:8000"
+    environment:
+      - NATS_URL=nats://nats:4222
+    volumes:
+      - .:/app
+      - currency_data:/data
+    restart: unless-stopped
+
+volumes:
+  currency_data:
